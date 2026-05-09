@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Biuro Rachunkowe - Gdynia | Księgowość & Kadry</title>
+    <meta name="description" content="Kompleksowa obsługa księgowa, kadrowo-płacowa i doradztwo dla firm w Gdyni. Ponad 21 lat doświadczenia. Sprawdź naszą ofertę!">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS v4 CDN -->
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style type="text/tailwindcss">
+        @theme {
+            --font-sans: "Open Sans", ui-sans-serif, system-ui;
+            --font-display: "Montserrat", sans-serif;
+            --font-inter: "Inter", sans-serif;
+            
+            --color-primary: #0056b3;
+            --color-secondary: #28a745;
+            --color-accent: #ffc107;
+            --color-dark: #08090a;
+            --color-surface: #0f1011;
+            --color-surface-2: #191a1b;
+            --color-border-subtle: rgba(255, 255, 255, 0.05);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .animate-on-scroll {
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-hidden {
+            opacity: 1; /* Safety: start visible as per rules */
+        }
+        
+        /* Modern UI Accents */
+        .glass-nav {
+            background: rgba(8, 9, 10, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .service-card {
+            background: var(--color-surface-2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-4px);
+            background: #1e1f21;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        /* Mobile Fixes */
+        @media (max-width: 768px) {
+            .mobile-bottom-bar {
+                box-shadow: 0 -4px 12px rgba(0,0,0,0.2);
+            }
+        }
+    </style>
+
+    <noscript>
+        <style>
+            .animate-on-scroll {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        </style>
+    </noscript>
+</head>
+<body class="bg-dark text-[#f7f8f8] font-sans selection:bg-primary/30">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg shadow-lg">
+                    <i class="fas fa-chart-pie text-white text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl leading-none tracking-tight">MODERN</span>
+                    <span class="text-[10px] text-primary font-bold uppercase tracking-[0.2em] mt-1">Biuro Rachunkowe</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#o-nas" class="text-sm font-medium hover:text-primary transition-colors">O nas</a>
+                <a href="#uslugi" class="text-sm font-medium hover:text-primary transition-colors">Usługi</a>
+                <a href="#opinie" class="text-sm font-medium hover:text-primary transition-colors">Opinie</a>
+                <a href="#faq" class="text-sm font-medium hover:text-primary transition-colors">FAQ</a>
+                <a href="#kontakt" class="text-sm font-medium hover:text-primary transition-colors">Kontakt</a>
+                <a href="#konsultacja" class="bg-primary hover:bg-primary/90 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all">Umów wizytę</a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="hamburger" class="md:hidden text-white focus:outline-none p-2">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden fixed inset-0 bg-dark z-50 flex flex-col items-center justify-center gap-8 text-2xl font-display">
+            <button id="close-btn" class="absolute top-6 right-6 text-white text-4xl">&times;</button>
+            <a href="#o-nas" class="mobile-link">O nas</a>
+            <a href="#uslugi" class="mobile-link">Usługi</a>
+            <a href="#opinie" class="mobile-link">Opinie</a>
+            <a href="#kontakt" class="mobile-link">Kontakt</a>
+            <a href="#konsultacja" class="bg-primary px-8 py-3 rounded-full text-lg font-bold">Umów wizytę</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-[90vh] flex items-center hero-gradient pt-20 overflow-hidden">
+        <div class="absolute inset-0 bg-black/40 z-0"></div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 z-10 w-full">
+            <div class="max-w-3xl animate-on-scroll">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 rounded-full text-[10px] uppercase font-bold tracking-widest mb-6 backdrop-blur">
+                    <span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+                    Ponad 21 lat na rynku
+                </div>
+                <h1 class="font-display font-extrabold text-5xl md:text-7xl leading-[1.05] tracking-tight mb-8">
+                    Modern Biuro Rachunkowe: <span class="text-primary">Twój Partner</span> w Świecie Finansów.
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-10 max-w-2xl">
+                    Kompleksowa obsługa księgowa, kadrowo-płacowa i doradztwo gospodarcze dla firm z Trójmiasta. Budujemy sukces przedsiębiorców od 2004 roku.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#konsultacja" class="btn-primary flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-base">
+                        Umów bezpłatną konsultację
+                        <i class="fas fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#uslugi" class="bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-base transition-all">
+                        Poznaj nasze usługi
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+            <span class="text-[10px] uppercase tracking-widest">Scroll</span>
+            <div class="w-px h-12 bg-white/20 relative overflow-hidden">
+                <div class="absolute inset-0 bg-primary h-full animate-[scroll-indicator_2s_infinite]"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Trust Bar -->
+    <section class="bg-surface border-y border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="flex flex-col items-center text-center animate-on-scroll">
+                <span class="text-4xl font-display font-extrabold text-white mb-1">21+</span>
+                <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Lat doświadczenia</span>
+            </div>
+            <div class="flex flex-col items-center text-center animate-on-scroll">
+                <span class="text-4xl font-display font-extrabold text-white mb-1">48</span>
+                <div class="flex gap-1 mb-1">
+                    <i class="fas fa-star text-accent text-sm"></i>
+                    <i class="fas fa-star text-accent text-sm"></i>
+                    <i class="fas fa-star text-accent text-sm"></i>
+                    <i class="fas fa-star text-accent text-sm"></i>
+                    <i class="fas fa-star text-accent text-sm"></i>
+                </div>
+                <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Pozytywnych opinii</span>
+            </div>
+            <div class="flex flex-col items-center text-center animate-on-scroll">
+                <span class="text-4xl font-display font-extrabold text-white mb-1">100%</span>
+                <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Zgodność z KAS</span>
+            </div>
+            <div class="flex flex-col items-center text-center animate-on-scroll">
+                <span class="text-4xl font-display font-extrabold text-white mb-1">Setki</span>
+                <span class="text-xs text-gray-500 uppercase tracking-widest font-bold">Zadowolonych firm</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="uslugi" class="py-24 md:py-32 bg-dark">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20 animate-on-scroll">
+                <h2 class="text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4">Nasza oferta</h2>
+                <h3 class="text-4xl md:text-5xl font-display font-extrabold mb-6 tracking-tight">Kompleksowe usługi dla Twojego biznesu</h3>
+                <p class="text-gray-400 text-lg">Oferujemy profesjonalne wsparcie, które pozwoli Ci skupić się na rozwoju firmy, mając pewność rzetelnej obsługi księgowej.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll">
+                    <div class="w-14 h-14 bg-primary/10 flex items-center justify-center rounded-xl mb-6 border border-primary/20">
+                        <i class="fas fa-calculator text-primary text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-4">Usługi Księgowe</h4>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-sm">Prowadzimy pełną księgowość, KPiR oraz ryczałt, zapewniając zgodność z aktualnymi przepisami i optymalizację podatkową.</p>
+                    <a href="#kontakt" class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2 group">
+                        Szczegóły
+                        <i class="fas fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll" style="transition-delay: 0.1s">
+                    <div class="w-14 h-14 bg-secondary/10 flex items-center justify-center rounded-xl mb-6 border border-secondary/20">
+                        <i class="fas fa-users text-secondary text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-4">Obsługa Kadrowo-Płacowa</h4>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-sm">Zajmujemy się administracją kadrową, rozliczaniem wynagrodzeń, ZUS oraz sporządzaniem deklaracji dla Twoich pracowników.</p>
+                    <a href="#kontakt" class="text-secondary font-bold text-xs uppercase tracking-widest flex items-center gap-2 group">
+                        Szczegóły
+                        <i class="fas fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll" style="transition-delay: 0.2s">
+                    <div class="w-14 h-14 bg-accent/10 flex items-center justify-center rounded-xl mb-6 border border-accent/20">
+                        <i class="fas fa-chart-line text-accent text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-4">Doradztwo Gospodarcze</h4>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-sm">Wspieramy strategiczne decyzje biznesowe, analizujemy kondycję finansową i pomagamy w planowaniu mądrego rozwoju firmy.</p>
+                    <a href="#kontakt" class="text-accent font-bold text-xs uppercase tracking-widest flex items-center gap-2 group">
+                        Szczegóły
+                        <i class="fas fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll" style="transition-delay: 0.3s">
+                    <div class="w-14 h-14 bg-primary/10 flex items-center justify-center rounded-xl mb-6 border border-primary/20">
+                        <i class="fas fa-file-invoice-dollar text-primary text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-4">Rozliczenia Podatkowe</h4>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-sm">Przygotowujemy deklaracje VAT, PIT, CIT. Minimalizujemy ryzyko błędów i dbamy o Twoją terminowość przed Urzędem Skarbowym.</p>
+                    <a href="#kontakt" class="text-primary font-bold text-xs uppercase tracking-widest flex items-center gap-2 group">
+                        Szczegóły
+                        <i class="fas fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll" style="transition-delay: 0.4s">
+                    <div class="w-14 h-14 bg-secondary/10 flex items-center justify-center rounded-xl mb-6 border border-secondary/20">
+                        <i class="fas fa-building text-secondary text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-4">Rejestracja i Likwidacja</h4>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-sm">Pomagamy w zakładaniu nowych działalności gospodarczych, spółek oraz przeprowadzamy profesjonalnie procesy likwidacji.</p>
+                    <a href="#kontakt" class="text-secondary font-bold text-xs uppercase tracking-widest flex items-center gap-2 group">
+                        Szczegóły
+                        <i class="fas fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                <!-- Service 6 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll" style="transition-delay: 0.5s">
+                    <div class="w-14 h-14 bg-white/5 flex items-center justify-center rounded-xl mb-6 border border-white/10 text-white">
+                        <i class="fas fa-gavel text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-display font-bold mb-4">Reprezentacja</h4>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-sm">Reprezentujemy klientów przed US i ZUS, odciążając ich z formalności i dbając o interesy przedsiębiorców w trakcie kontroli.</p>
+                    <a href="#kontakt" class="text-gray-300 font-bold text-xs uppercase tracking-widest flex items-center gap-2 group">
+                        Szczegóły
+                        <i class="fas fa-chevron-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="o-nas" class="py-24 md:py-32 bg-surface overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative animate-on-scroll">
+                <div class="aspect-square rounded-3xl overflow-hidden shadow-2xl relative z-10">
+                    <img src="https://images.unsplash.com/photo-1552581234-263901736184?w=800&q=80" alt="Sabina Neubauer - Modern Biuro Rachunkowe" class="w-full h-full object-cover">
+                </div>
+                <!-- Accents -->
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/20 blur-[100px] rounded-full z-0"></div>
+                <div class="absolute -bottom-10 -right-10 w-60 h-60 bg-secondary/10 blur-[120px] rounded-full z-0"></div>
+                <div class="absolute bottom-10 -right-4 bg-primary p-6 rounded-2xl shadow-xl z-20 animate-bounce">
+                    <span class="text-white font-display font-black text-2xl">21+ lat</span>
+                    <p class="text-[10px] uppercase font-bold text-white/80 tracking-widest">Doświadczenia</p>
+                </div>
+            </div>
+
+            <div class="animate-on-scroll">
+                <h2 class="text-sm font-bold text-primary uppercase items-center gap-2 flex tracking-[0.3em] mb-6">
+                    <span class="w-10 h-px bg-primary"></span>
+                    O nas
+                </h2>
+                <h3 class="text-4xl md:text-5xl font-display font-extrabold mb-8 tracking-tight leading-tight">Zaufanie budowane od 2004 roku</h3>
+                <div class="space-y-6 text-gray-400 leading-relaxed text-lg">
+                    <p>
+                        <strong class="text-white">Modern Biuro Rachunkowe</strong> to firma z ponad 21-letnim doświadczeniem, założona z pasji do wspierania polskiej przedsiębiorczości. Od 2004 roku, pod przewodnictwem <strong class="text-white">Sabiny Neubauer</strong>, świadczymy kompleksową obsługę księgową w Gdyni.
+                    </p>
+                    <p>
+                        Naszym priorytetem jest profesjonalizm, rzetelność i indywidualne podejście do każdego klienta. Obsługujemy małe i średnie przedsiębiorstwa z całego Trójmiasta, zapewniając im pełne bezpieczeństwo finansowe i spokój w obliczu zmieniających się przepisów.
+                    </p>
+                    <p>
+                        Wierzymy, że sukces naszych klientów jest naszym najlepszym certyfikatem. Dlatego zawsze stawiamy na długoterminowe relacje oparte na zaufaniu i wzajemnym zrozumieniu.
+                    </p>
+                </div>
+                <div class="mt-10 flex gap-6">
+                    <div class="flex flex-col">
+                        <span class="text-white font-bold text-lg">Sabina Neubauer</span>
+                        <span class="text-sm text-primary uppercase font-bold tracking-widest">Właścicielka</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?w=100&q=80" alt="Podpis" class="h-12 opacity-50 contrast-125 grayscale invert">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section id="opinie" class="py-24 md:py-32 bg-dark">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4">Głos naszych klientów</h2>
+                <h3 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight">Co mówią o nas przedsiębiorcy?</h3>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Review 1 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll">
+                    <div class="flex text-accent gap-1 mb-6">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6 text-sm">"Profesjonalna obsługa na najwyższym poziomie! Zawsze terminowo i rzetelnie. Polecam każdemu przedsiębiorcy z Trójmiasta!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center font-bold text-primary">AK</div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold">Anna Kowalska</span>
+                            <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">12.04.2026</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll" style="transition-delay: 0.1s">
+                    <div class="flex text-accent gap-1 mb-6">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6 text-sm">"Współpracuję z Modern Biuro Rachunkowe od kilku lat i zawsze mogę liczyć na fachowe doradztwo i pełne wsparcie w sprawach księgowych."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center font-bold text-secondary">PN</div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold">Piotr Nowak</span>
+                            <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">01.03.2026</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll" style="transition-delay: 0.2s">
+                    <div class="flex text-accent gap-1 mb-6">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6 text-sm">"Dzięki Pani Sabinie i jej zespołowi prowadzenie firmy stało się znacznie prostsze. Wszystkie kwestie kadrowo-płacowe są bez zarzutu."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-accent/20 rounded-full flex items-center justify-center font-bold text-accent">KW</div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold">Katarzyna Wiśniewska</span>
+                            <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">22.02.2026</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 4 -->
+                <div class="service-card p-8 rounded-2xl animate-on-scroll" style="transition-delay: 0.3s">
+                    <div class="flex text-accent gap-1 mb-6">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-400 italic mb-6 text-sm">"Bardzo cenię sobie indywidualne podejście i elastyczność. Modern Biuro Rachunkowe to gwarancja spokoju o finanse mojej firmy."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center font-bold text-primary">MD</div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-bold">Marek Dąbrowski</span>
+                            <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest">15.01.2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <a href="https://www.google.com/maps/search/?api=1&query=Modern Biuro Rachunkowe+Zygmunta Augusta 9/2B, 81-359 Gdynia, Polska&action=reviews" target="_blank" class="text-sm border-b border-primary text-primary font-bold pb-1 hover:border-transparent transition-all">
+                    Zobacz wszystkie 48 opinii w Google
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="py-24 md:py-32 bg-surface">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4">Wnętrza i praca</h2>
+                <h3 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight">Nasze biuro – miejsce stworzone dla profesjonalistów</h3>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 animate-on-scroll">
+                <div class="aspect-video lg:aspect-square rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1587560440268-601438902517?w=800&q=80" alt="Biuro" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="aspect-video lg:aspect-square rounded-2xl overflow-hidden group lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b068?w=800&q=80" alt="Spotkanie" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="aspect-video lg:aspect-square rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1520607162513-770759326e10?w=800&q=80" alt="Gdynia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="aspect-video lg:aspect-square rounded-2xl overflow-hidden group lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80" alt="Praca" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="aspect-video lg:aspect-square rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1581291518062-c13f2773b061?w=800&q=80" alt="Dokumenty" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+                <div class="aspect-video lg:aspect-square rounded-2xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80" alt="Księgowość" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 md:py-32 bg-dark">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-20 animate-on-scroll">
+                <h2 class="text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4">Masz pytania?</h2>
+                <h3 class="text-3xl md:text-5xl font-display font-extrabold tracking-tight">Najczęściej zadawane pytania</h3>
+            </div>
+
+            <div class="space-y-4 animate-on-scroll">
+                <!-- FAQ 1 -->
+                <div class="faq-item border border-white/5 bg-surface-2 rounded-2xl overflow-hidden">
+                    <button class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none group">
+                        <span class="font-display font-bold text-lg">Jakie dokumenty są potrzebne do rozpoczęcia współpracy?</span>
+                        <i class="fas fa-plus text-primary group-focus:rotate-45 transition-transform"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 px-8 pb-6 text-gray-400">
+                        Do rozpoczęcia współpracy potrzebujemy m.in. danych rejestrowych firmy, NIP, REGON, dokumentów założycielskich oraz dotychczasowych dokumentów księgowych. Szczegóły ustalamy indywidualnie podczas bezpłatnej konsultacji.
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="faq-item border border-white/5 bg-surface-2 rounded-2xl overflow-hidden">
+                    <button class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none group">
+                        <span class="font-display font-bold text-lg">Czy obsługujecie firmy spoza Gdyni?</span>
+                        <i class="fas fa-plus text-primary group-focus:rotate-45 transition-transform"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 px-8 pb-6 text-gray-400">
+                        Tak, działamy na terenie całego Trójmiasta i okolic. Dzięki nowoczesnym narzędziom i komunikacji online jesteśmy w stanie efektywnie obsługiwać klientów z różnych lokalizacji.
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="faq-item border border-white/5 bg-surface-2 rounded-2xl overflow-hidden">
+                    <button class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none group">
+                        <span class="font-display font-bold text-lg">Jakie są koszty usług księgowych?</span>
+                        <i class="fas fa-plus text-primary group-focus:rotate-45 transition-transform"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 px-8 pb-6 text-gray-400">
+                        Ceny naszych usług są ustalane indywidualnie na podstawie rodzaju prowadzonej działalności, ilości dokumentów, liczby pracowników oraz zakresu świadczonych usług. Zapraszamy do kontaktu w celu otrzymania spersonalizowanej oferty.
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="faq-item border border-white/5 bg-surface-2 rounded-2xl overflow-hidden">
+                    <button class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none group">
+                        <span class="font-display font-bold text-lg">Jak wygląda proces przekazywania dokumentów?</span>
+                        <i class="fas fa-plus text-primary group-focus:rotate-45 transition-transform"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 px-8 pb-6 text-gray-400">
+                        Dokumenty można przekazywać osobiście w naszym biurze, drogą mailową w formie skanów lub poprzez dedykowany panel klienta online, który zapewnia bezpieczeństwo i wygodę.
+                    </div>
+                </div>
+                <!-- FAQ 5 -->
+                <div class="faq-item border border-white/5 bg-surface-2 rounded-2xl overflow-hidden">
+                    <button class="w-full px-8 py-6 flex items-center justify-between text-left focus:outline-none group">
+                        <span class="font-display font-bold text-lg">Czy zapewniacie reprezentację przed urzędami?</span>
+                        <i class="fas fa-plus text-primary group-focus:rotate-45 transition-transform"></i>
+                    </button>
+                    <div class="max-h-0 overflow-hidden transition-all duration-300 px-8 pb-6 text-gray-400">
+                        Tak, w ramach naszych usług reprezentujemy klientów przed Urzędem Skarbowym i Zakładem Ubezpieczeń Społecznych, dbając o prawidłowe i terminowe rozliczenia.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation CTA -->
+    <section id="konsultacja" class="py-24 md:py-32 bg-primary relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/10"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-on-scroll">
+                    <h2 class="text-[10px] uppercase font-bold text-white/70 tracking-[0.4em] mb-6">Zacznij już dziś</h2>
+                    <h3 class="text-4xl md:text-6xl font-display font-black text-white mb-8 tracking-tight leading-tight">
+                        Zacznij budować przewagę z Modern Biuro.
+                    </h3>
+                    <p class="text-xl text-white/80 leading-relaxed mb-10">
+                        Umów się na bezpłatną konsultację i odkryj, jak nasze 21-letnie doświadczenie może wesprzeć Twój biznes. Gwarantujemy rzetelność i pełne bezpieczeństwo Twoich finansów.
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center text-3xl">
+                            <i class="fas fa-phone-alt animate-pulse"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-white/70 text-xs font-bold uppercase tracking-widest">Zadzwoń bezpośrednio</span>
+                            <a href="tel:1554224155" class="text-2xl md:text-3xl font-display font-black text-white">155 422 4155</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-xl p-8 md:p-12 rounded-3xl border border-white/20 shadow-2xl animate-on-scroll delay-100">
+                    <h4 class="text-2xl font-display font-bold text-white mb-8">Zarezerwuj termin</h4>
+                    <form action="#" class="space-y-4">
+                        <div>
+                            <input type="text" placeholder="Imię i Nazwisko" class="w-full bg-white/10 border border-white/20 rounded-xl px-6 py-4 text-white placeholder-white/50 focus:outline-none focus:border-white transition-all">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Adres e-mail" class="w-full bg-white/10 border border-white/20 rounded-xl px-6 py-4 text-white placeholder-white/50 focus:outline-none focus:border-white transition-all">
+                        </div>
+                        <div>
+                            <input type="tel" placeholder="Numer telefonu" class="w-full bg-white/10 border border-white/20 rounded-xl px-6 py-4 text-white placeholder-white/50 focus:outline-none focus:border-white transition-all">
+                        </div>
+                        <button type="submit" class="w-full bg-white text-primary font-bold py-5 rounded-xl uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all shadow-lg">
+                            Zarezerwuj bezpłatną konsultację
+                        </button>
+                        <p class="text-[10px] text-white/50 text-center uppercase tracking-widest mt-6">Oddzwonimy w ciągu 24 godzin</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt" class="py-24 md:py-32 bg-dark">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1 animate-on-scroll">
+                    <h2 class="text-sm font-bold text-primary uppercase tracking-[0.3em] mb-4">Kontakt</h2>
+                    <h3 class="text-4xl font-display font-extrabold mb-8">Bądźmy w kontakcie</h3>
+                    
+                    <div class="space-y-10">
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 bg-primary/10 flex items-center justify-center rounded-xl border border-primary/20 shrink-0">
+                                <i class="fas fa-map-marker-alt text-primary"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1 block">Siedziba biura</span>
+                                <p class="text-gray-300 font-medium">Zygmunta Augusta 9/2B,<br>81-359 Gdynia, Polska</p>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Modern Biuro Rachunkowe+Zygmunta Augusta 9/2B, 81-359 Gdynia, Polska" target="_blank" class="text-xs text-primary font-bold mt-2 inline-block">Prowadź do biura</a>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 bg-secondary/10 flex items-center justify-center rounded-xl border border-secondary/20 shrink-0">
+                                <i class="fas fa-phone-alt text-secondary"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1 block">Zadzwoń do nas</span>
+                                <a href="tel:1554224155" class="text-xl text-white font-bold">155 422 4155</a>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 bg-accent/10 flex items-center justify-center rounded-xl border border-accent/20 shrink-0">
+                                <i class="fas fa-envelope text-accent"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1 block">Napisz e-mail</span>
+                                <a href="mailto:biuro@modernbiuro.pl" class="text-lg text-white font-bold">biuro@modernbiuro.pl</a>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 bg-white/5 flex items-center justify-center rounded-xl border border-white/10 shrink-0">
+                                <i class="fas fa-clock text-gray-400"></i>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-1 block">Godziny pracy</span>
+                                <p class="text-gray-300 font-medium text-sm">Poniedziałek - Piątek: 09:00 - 17:00</p>
+                                <p class="text-[10px] text-gray-600 font-bold uppercase mt-1">Weekend: Zamknięte</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-8 animate-on-scroll" style="transition-delay: 0.2s">
+                    <div class="w-full h-[400px] rounded-3xl overflow-hidden border border-white/5 grayscale contrast-125 opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-700">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2324.87768581335!2d18.53039137684615!3d54.52011718610738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46fda72200000001%3A0xc3d8a7c2a7f0e3f4!2sZygmunta%20Augusta%209%2C%2081-359%20Gdynia%2C%20Poland!5e0!3m2!1sen!2spl!4v1715100000000!5m2!1sen!2spl" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                    <div class="bg-surface-2 p-10 rounded-3xl border border-white/5">
+                        <h4 class="text-xl font-display font-bold mb-8">Napisz zapytanie</h4>
+                        <form action="#" class="grid md:grid-cols-2 gap-6">
+                            <div class="md:col-span-1">
+                                <input type="text" placeholder="Imię i Nazwisko" class="w-full bg-dark border border-white/10 rounded-xl px-6 py-4 text-white focus:outline-none focus:border-primary transition-all">
+                            </div>
+                            <div class="md:col-span-1">
+                                <input type="email" placeholder="Adres e-mail" class="w-full bg-dark border border-white/10 rounded-xl px-6 py-4 text-white focus:outline-none focus:border-primary transition-all">
+                            </div>
+                            <div class="md:col-span-2">
+                                <textarea rows="3" placeholder="Jak możemy Ci pomóc?" class="w-full bg-dark border border-white/10 rounded-xl px-6 py-4 text-white focus:outline-none focus:border-primary transition-all"></textarea>
+                            </div>
+                            <div class="md:col-span-2">
+                                <button type="submit" class="bg-primary hover:bg-primary/90 px-8 py-4 rounded-xl font-bold uppercase tracking-widest transition-all">Wyślij wiadomość</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface pt-20 pb-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-2">
+                    <a href="#" class="flex items-center gap-3 mb-8">
+                        <div class="w-8 h-8 bg-primary/20 flex items-center justify-center rounded-lg">
+                            <i class="fas fa-chart-pie text-primary"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl leading-none">MODERN BIURO</span>
+                    </a>
+                    <p class="text-gray-500 max-w-sm mb-8">Profesjonalna i nowoczesna obsługa księgowa w Gdyni. Ponad 21 lat na rynku to gwarancja rzetelności i pełnego bezpieczeństwa Twoich finansów.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-lg hover:bg-primary/20 transition-all"><i class="fab fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-lg hover:bg-primary/20 transition-all"><i class="fab fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/5 flex items-center justify-center rounded-lg hover:bg-primary/20 transition-all"><i class="fab fa-linkedin-in text-sm"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6 uppercase text-[10px] tracking-[0.2em]">Nawigacja</h5>
+                    <ul class="space-y-4 text-sm text-gray-500">
+                        <li><a href="#o-nas" class="hover:text-primary transition-colors">O nas</a></li>
+                        <li><a href="#uslugi" class="hover:text-primary transition-colors">Usługi</a></li>
+                        <li><a href="#opinie" class="hover:text-primary transition-colors">Opinie</a></li>
+                        <li><a href="#faq" class="hover:text-primary transition-colors">FAQ</a></li>
+                        <li><a href="#kontakt" class="hover:text-primary transition-colors">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6 uppercase text-[10px] tracking-[0.2em]">Wsparcie</h5>
+                    <ul class="space-y-4 text-sm text-gray-500">
+                        <li><a href="#konsultacja" class="hover:text-primary transition-colors">Konsultacje</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Panel Klienta</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Polityka prywatności</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Regulamin</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col md:row items-center justify-between gap-6 border-t border-white/5 pt-10">
+                <p class="text-[10px] text-gray-600 uppercase font-bold tracking-widest">&copy; 2026 Modern Biuro Rachunkowe Gdynia. Wszelkie prawa zastrzeżone.</p>
+                <a href="#" class="w-10 h-10 bg-primary/20 flex items-center justify-center rounded-full text-primary hover:bg-primary hover:text-white transition-all shadow-xl" id="back-to-top">
+                    <i class="fas fa-chevron-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Sticky Bar -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-dark/95 backdrop-blur-md border-t border-white/10 h-16 flex items-center justify-between px-6 z-40 mobile-bottom-bar">
+        <a href="tel:1554224155" class="flex items-center gap-3 text-secondary font-bold">
+            <i class="fas fa-phone-alt"></i>
+            Zadzwoń
+        </a>
+        <a href="#konsultacja" class="bg-primary px-6 py-2 rounded-full text-xs font-bold uppercase">Konsultacja</a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        const hideMenu = () => mobileMenu.classList.add('hidden');
+        
+        closeBtn.addEventListener('click', hideMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', hideMenu));
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    // Once animated, stop observing
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            // Set initial state via JS to ensure visibility if JS is off (controlled by CSS)
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            observer.observe(el);
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const button = item.querySelector('button');
+            const content = item.querySelector('div:last-child');
+            const icon = item.querySelector('i');
+
+            button.addEventListener('click', () => {
+                const isOpen = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+                
+                // Close all others
+                faqItems.forEach(otherItem => {
+                    otherItem.querySelector('div:last-child').style.maxHeight = '0px';
+                    otherItem.querySelector('i').classList.replace('fa-minus', 'fa-plus');
+                });
+
+                if (!isOpen) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                } else {
+                    content.style.maxHeight = '0px';
+                    icon.classList.replace('fa-minus', 'fa-plus');
+                }
+            });
+        });
+
+        // Smooth Scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-4');
+            } else {
+                nav.classList.remove('py-2');
+                nav.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+</html>
